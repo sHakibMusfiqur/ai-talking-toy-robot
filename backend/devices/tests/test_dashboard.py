@@ -579,7 +579,6 @@ def test_robot_face_builds_reference_geometry_procedurally():
         "ExtrudeGeometry",
         "roundedRect",
         "InstancedMesh",
-        "TorusGeometry",
         "CylinderGeometry",
         "SphereGeometry",
         "PlaneGeometry",
@@ -595,57 +594,33 @@ def test_robot_face_builds_reference_geometry_procedurally():
     assert "FACE_CELLS" in source
 
 
-def test_robot_face_ears_are_lathed_pods_with_wrapped_glow_ring():
-    """Three-layer ear pods per the owner's reference: thick glossy white
-    mounting collar (partially embedded in the casing), a distinct bright
-    ring WRAPPED around the pod in a groove shared by collar and dome
-    (child of the ear group - never a front-facing disc or flat outline),
-    and a full convex glossy white outer dome cap closing on the axis.
-    One non-uniform group scale gives the vertical-oval front silhouette;
-    ears are mirrored children of the animated `head` group; the accent
-    stays driven by the user's glow."""
+def test_robot_face_has_no_ear_assemblies():
+    """The ear pods were removed at the owner's request: both sides of the
+    casing must be clean and smooth - no collar, glow ring or dome meshes,
+    no ear-only materials/profiles/references left anywhere in the module.
+    The body shape, display, antenna, screws and glow-driven antenna orb
+    stay untouched."""
     source = _face_source()
-    assert "LatheGeometry" in source
-    # Collar + dome are separately lathed layers (smooth 3D depth).
-    assert "earCollarProfile" in source
-    assert "earDomeProfile" in source
-    # The retired flat rounded-rect ear plate must not come back.
-    assert "roundedRect(0.62, 0.86" not in source
-    # Convex dome cap: the lathe profile closes back on the axis (no flat
-    # front-facing disc, no separate ear ring left on the head).
-    assert "[0.001, 0.864]" in source
-    assert "head.add(ring)" not in source
-    assert "earRecess" not in source
-    # Vertical-oval proportions via one non-uniform group scale.
-    assert "ear.scale.set(1, 0.7, 0.76)" in source
-    ear_block = source[source.index("/* Ear pods (mirrored") :]
-    ear_block = ear_block[: ear_block.index("/* Antenna")]
-    # Symmetric mirror loop; pod face sits behind the casing bevel edge so
-    # the collar is partially embedded, and `head` carries the rotation/tilt.
-    assert "[-1, 1].forEach" in ear_block
-    assert "ear.position.set(1.67 * sign, 0, 0)" in ear_block
-    assert ear_block.count("head.add(ear)") == 1
-    assert ear_block.count("earShellMat") == 2  # collar + dome
-    # Groove floor: the collar profile ends on the floor radius and the
-    # dome profile starts on it (slightly inside), so collar and dome
-    # share a closed channel - the recessed ring has no see-through gap.
-    assert "[0.330, 0.360]" in ear_block
-    assert "[0.330, 0.340]" in ear_block
-    # Recessed ring: torus axis along the pod inside the ear group,
-    # embedded in the groove floor near the outer side; ringMat (glow
-    # color) remains its material.
-    assert "TorusGeometry(0.36, 0.085" in ear_block
-    assert "rotation.x = Math.PI / 2" in ear_block
-    assert "ring.position.set(0, 0.345, 0)" in ear_block
-    assert "ear.add(ring)" in ear_block
-    assert "ringMat" in ear_block
-    # Fixed glossy white shell material + un-tone-mapped accent band so
-    # the glow color stays bright and saturated; the band color is
-    # DERIVED from the glow control (hue preserved, never fixed).
-    assert "earShellMat" in source
-    assert "toneMapped: false" in source
-    assert "bandColor(values.glow)" in source
-    assert "THREE.SRGBColorSpace" in source  # sRGB-space HSL clamp
+    for leftover in (
+        "earCollarProfile",
+        "earDomeProfile",
+        "earShellMat",
+        "earPoints",
+        "earRecess",
+        "LatheGeometry",
+        "TorusGeometry",
+        "bandColor",
+        "ringMat",
+        "head.add(ear)",
+        "ear.add(",
+        # The retired flat rounded-rect ear plate must not come back.
+        "roundedRect(0.62, 0.86",
+    ):
+        assert leftover not in source, leftover
+    # Untouched core: casing body + antenna with its glow-colored orb.
+    assert "bodyGeo" in source
+    assert "Antenna: collar, stalk" in source
+    assert "orbMat.color.set(palette.glow)" in source
 
 
 def test_robot_face_expression_engine_covers_all_moods_with_fallback():
@@ -779,7 +754,7 @@ def test_robot_face_palette_is_session_only_and_validates_hex():
     for preset in ("amber", "blue", "pink", "green", "purple", "mono"):
         assert f"{preset}:" in source, preset
     # Each color group drives its own channel - groups never alias.
-    for channel in ("casingMat", "screenMat", "eyeColor", "mouthColor", "ringMat"):
+    for channel in ("casingMat", "screenMat", "eyeColor", "mouthColor", "orbMat"):
         assert channel in source, channel
 
 

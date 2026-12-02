@@ -4,9 +4,9 @@
  *
  * Visual style: procedural "RoboPanel" head recreated from the owner's
  * design reference - rounded casing, recessed dot-matrix display with
- * glowing pixel eyes and mouth, antenna orb and glossy white ear pods with
- * glowing accent rings. All geometry is generated at runtime; no image,
- * video or model asset is ever loaded.
+ * glowing pixel eyes and mouth, and a connectivity antenna orb. All
+ * geometry is generated at runtime; no image, video or model asset is
+ * ever loaded.
  *
  * REAL DEVICE TELEMETRY (mapped from live controller summary / command API;
  * not fabricated):
@@ -517,33 +517,6 @@ function initFace() {
       color: palette.display, roughness: 0.3, metalness: 0,
       clearcoat: 0.85, clearcoatRoughness: 0.2
     });
-    var earShellMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf6f3ea, roughness: 0.26, metalness: 0,
-      clearcoat: 0.75, clearcoatRoughness: 0.15
-    });
-    /* Ear accent band: the glow hue presented as a bright, saturated
-       illuminated ring (the owner's reference band reads vivid orange
-       even when the glow tint itself is pale) - still fully driven by
-       the user's glow color control, never a fixed color. HSL math runs
-       in sRGB space; in the default linear working space the clamp
-       would wash the band back toward cream. */
-    function bandColor(hex) {
-      var color = new THREE.Color(hex);
-      var hsl = {};
-      color.getHSL(hsl, THREE.SRGBColorSpace);
-      color.setHSL(
-        hsl.h,
-        Math.max(hsl.s, 0.85),
-        Math.min(Math.max(hsl.l, 0.45), 0.6),
-        THREE.SRGBColorSpace
-      );
-      return color;
-    }
-    /* toneMapped:false keeps the accent band bright and saturated (ACES
-       would wash the glow color toward white on the thin ear ring). */
-    var ringMat = new THREE.MeshBasicMaterial({
-      color: bandColor(palette.glow), toneMapped: false
-    });
     var orbMat = new THREE.MeshBasicMaterial({ color: palette.glow });
 
     var eyeColor = new THREE.Color(palette.eyes);
@@ -555,7 +528,6 @@ function initFace() {
       casingMat.color.set(values.casing);
       screwMat.color.set(values.casing).multiplyScalar(0.65);
       screenMat.color.set(values.display);
-      ringMat.color.copy(bandColor(values.glow));
       eyeColor.set(values.eyes);
       mouthColor.set(values.mouth);
       inactiveColor.set(values.display).lerp(whiteColor, 0.12);
@@ -592,68 +564,6 @@ function initFace() {
       screw.rotation.x = Math.PI / 2;
       screw.position.set(pos[0], pos[1], 0.475);
       head.add(screw);
-    });
-
-    /* Ear pods (mirrored; children of `head`, so they follow every head
-       rotation/tilt) - three layers per the owner's side-view reference,
-       inside to outside: (1) a THICK glossy white mounting collar
-       (rounded mounting face + straight barrel + crisp rounded rim),
-       lathed against the casing with its face buried behind the casing
-       bevel edge so the pod is partially embedded; (2) a distinct bright
-       illuminated ring (glow color via ringMat) wrapped around the full
-       circumference, slightly proud of the white rims so it reads as a
-       continuous band; (3) a large, deep, rounded glossy white convex
-       dome that swells out of the groove and closes on the axis. One
-       non-uniform group scale gives the vertical-oval front silhouette
-       and carries all three layers together, so shell and band always
-       share the same silhouette. */
-    var earCollarProfile = [
-      [0.001, 0.000], [0.30, 0.005], [0.38, 0.022], [0.425, 0.058],
-      [0.440, 0.110], [0.440, 0.230], [0.437, 0.262], [0.428, 0.282],
-      [0.410, 0.296], [0.335, 0.312], [0.330, 0.360]
-    ];
-    var earDomeProfile = [
-      [0.330, 0.340], [0.360, 0.356], [0.395, 0.372], [0.418, 0.392],
-      [0.430, 0.418], [0.435, 0.455], [0.436, 0.510], [0.433, 0.565],
-      [0.425, 0.618], [0.410, 0.668], [0.388, 0.713], [0.358, 0.753],
-      [0.320, 0.787], [0.273, 0.815], [0.218, 0.836], [0.155, 0.850],
-      [0.088, 0.858], [0.030, 0.862], [0.001, 0.864]
-    ];
-    function earPoints(profile) {
-      return profile.map(function (point) {
-        return new THREE.Vector2(point[0], point[1]);
-      });
-    }
-    [-1, 1].forEach(function (sign) {
-      var ear = new THREE.Group();
-      var collar = new THREE.Mesh(
-        new THREE.LatheGeometry(earPoints(earCollarProfile), 48),
-        earShellMat
-      );
-      var dome = new THREE.Mesh(
-        new THREE.LatheGeometry(earPoints(earDomeProfile), 48),
-        earShellMat
-      );
-      ear.add(collar);
-      ear.add(dome);
-      /* Lathe spins around +Y: lay it onto the +/-X ear axis. */
-      ear.rotation.z = sign * -Math.PI / 2;
-      ear.position.set(1.67 * sign, 0, 0);
-      /* Vertical-oval proportions: local X -> world height, local Y ->
-         horizontal protrusion out of the casing, local Z -> depth. */
-      ear.scale.set(1, 0.7, 0.76);
-      head.add(ear);
-      var ring = new THREE.Mesh(
-        new THREE.TorusGeometry(0.36, 0.085, 16, 72), ringMat
-      );
-      /* Recessed ring: the torus lives inside the ear group with its
-         axis along the pod, embedded in the groove floor (its inner half
-         buried) so only the glowing face shows between the overhanging
-         collar rim and dome base - a wrapped light ring in a channel,
-         never a flat front-facing outline. */
-      ring.rotation.x = Math.PI / 2;
-      ring.position.set(0, 0.345, 0);
-      ear.add(ring);
     });
 
     /* Antenna: collar, stalk and a glowing orb that reports connectivity. */
@@ -747,7 +657,7 @@ function initFace() {
       );
       renderer.setSize(width, height, false);
       camera.aspect = aspect;
-      /* Keep the whole head (incl. ear pods) in frame: base framing for
+      /* Keep the whole head in frame: base framing for
          square-ish previews, width-fit for narrow portrait canvases, and a
          floor so wide layouts never crop the antenna vertically. */
       camera.position.z = Math.max(
