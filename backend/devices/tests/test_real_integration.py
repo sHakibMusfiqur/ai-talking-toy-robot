@@ -25,8 +25,6 @@ def _js_sources():
     return {path: path.read_text(encoding="utf-8") for path in JS_DIR.rglob("*.js")}
 
 
-# --- Item H: the browser never talks MQTT/WebSocket directly ---------------
-
 
 def test_browser_javascript_has_no_mqtt_or_websocket_clients():
     forbidden = (
@@ -52,7 +50,6 @@ def test_browser_commands_go_only_through_the_rest_endpoint():
     assert '"command/"' in api_source
 
 
-# --- Service-mode switch: real by default, mock only when explicitly set ---
 
 
 def test_controller_page_declares_real_service_mode():
