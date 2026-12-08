@@ -2,28 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    color-scheme: dark;
-  }
 
+:root {
+  color-scheme: dark;
+  /* Surfaces: near-black page + dark cherry-black sidebar + charcoal
+     glass cards (subtle cherry tint) */
+  --color-base: 11 10 12;
+  --color-shell: 43 1 11;
+  --color-surface: 23 17 20;
+  --color-raised: 34 26 30;
+  /* Borders: very subtle dark cherry */
+  --color-line: rgba(212, 25, 60, 0.16);
+  --color-line-strong: rgba(255, 107, 122, 0.3);
+  /* Text: white + soft gray */
+  --color-body: 244 240 235;
+  --color-muted: 171 167 156;
+  --color-faint: 119 116 108;
+  /* Cherry Cola accent (dark + light share the cherry red primary) */
+  --color-gold: 212 25 60;
+  --color-gold-hover: 255 107 122;
+  --color-gold-light: 255 107 122;
+  --color-gold-deep: 143 0 26;
+  --color-gold-muted: 84 0 18;
+  /* Functional status (dark-theme values) */
+  --color-ok: 0 208 132;
+  --color-warn: 245 158 11;
+  --color-bad: 239 68 68;
+  --color-info: 59 130 246;
+  /* Selection highlight + translucent top header */
+  --selection-bg: rgba(212, 25, 60, 0.35);
+  --header-bg: rgba(11, 10, 12, 0.88);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    /* White / very light gray page + white glass cards */
+    --color-base: 249 249 250;
+    --color-shell: 255 255 255;
+    --color-surface: 255 255 255;
+    --color-raised: 246 243 244;
+    /* Borders: soft gray + pale pink */
+    --color-line: rgba(31, 27, 29, 0.12);
+    --color-line-strong: rgba(212, 25, 60, 0.3);
+    /* Text: near-black / dark gray */
+    --color-body: 24 23 26;
+    --color-muted: 87 84 82;
+    --color-faint: 113 110 107;
+    /* Status colors darkened for readable contrast on white */
+    --color-ok: 11 138 90;
+    --color-warn: 180 83 9;
+    --color-bad: 211 47 47;
+    --color-info: 37 99 235;
+    /* Pale-pink highlight + white glass header */
+    --selection-bg: #ffe7ea;
+    --header-bg: rgba(255, 255, 255, 0.88);
+  }
+}
+
+@layer base {
   body {
     @apply bg-base text-body antialiased;
   }
 
   ::selection {
-    background: rgba(201, 169, 106, 0.35);
+    background: var(--selection-bg);
   }
 
   :focus-visible {
-    outline: 2px solid theme("colors.gold.DEFAULT");
+    outline: 2px solid rgb(var(--color-gold) / 1);
     outline-offset: 2px;
   }
 
   /* Clear form validation: pairing inputs flagged by JS (aria-invalid) */
   input[aria-invalid="true"] {
-    border-color: rgba(239, 68, 68, 0.6);
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+    border-color: rgb(var(--color-bad) / 0.6);
+    box-shadow: 0 0 0 3px rgb(var(--color-bad) / 0.18);
   }
 }
 
@@ -39,7 +93,7 @@
   }
 
   .btn-primary {
-    @apply bg-gradient-to-br from-gold-deep to-gold text-[#15140F] hover:from-gold hover:to-gold-light active:scale-[0.98];
+    @apply bg-gradient-to-br from-gold-deep to-gold text-white hover:from-gold hover:to-gold-light active:scale-[0.98];
   }
 
   .btn-ghost {
@@ -52,10 +106,10 @@
   }
 
   .btn-command:hover {
-    border-color: rgba(201, 169, 106, 0.6);
-    background-color: rgba(201, 169, 106, 0.1);
-    box-shadow: 0 0 22px -8px rgba(201, 169, 106, 0.55);
-    color: #fff;
+    border-color: rgb(var(--color-gold) / 0.6);
+    background-color: rgb(var(--color-gold) / 0.1);
+    box-shadow: 0 0 22px -8px rgb(var(--color-gold) / 0.55);
+    color: rgb(var(--color-body) / 1);
   }
 
   .btn-command:active {
@@ -64,15 +118,23 @@
 
   .btn-command-accent {
     border-color: transparent;
-    background-image: linear-gradient(135deg, #C9A96A 0%, #D9BD84 100%);
-    color: #15140F;
-    box-shadow: 0 0 28px -6px rgba(201, 169, 106, 0.6);
+    background-image: linear-gradient(
+      135deg,
+      rgb(var(--color-gold)) 0%,
+      rgb(var(--color-gold-hover)) 100%
+    );
+    color: #fff;
+    box-shadow: 0 0 28px -6px rgb(var(--color-gold) / 0.6);
   }
 
   .btn-command-accent:hover {
     border-color: transparent;
-    background-image: linear-gradient(135deg, #C9A96A 0%, #D9BD84 100%);
-    box-shadow: 0 0 34px -6px rgba(201, 169, 106, 0.75);
+    background-image: linear-gradient(
+      135deg,
+      rgb(var(--color-gold)) 0%,
+      rgb(var(--color-gold-hover)) 100%
+    );
+    box-shadow: 0 0 34px -6px rgb(var(--color-gold) / 0.75);
   }
 
   .btn-command.is-busy {
@@ -90,7 +152,7 @@
 
   .status-pill.is-online {
     border-color: transparent;
-    background-color: #00d084;
+    background-color: rgb(var(--color-ok) / 1);
     color: #fff;
   }
 
@@ -101,7 +163,7 @@
   }
 
   .wifi-tile {
-    @apply bg-white/5 text-faint transition-colors duration-200;
+    @apply bg-body/5 text-faint transition-colors duration-200;
   }
 
   .wifi-tile.is-online {
@@ -122,11 +184,11 @@
   }
 
   .metric-ico-neutral {
-    @apply bg-white/5 text-body;
+    @apply bg-body/5 text-body;
   }
 
   .stat-track {
-    @apply h-2 w-full overflow-hidden rounded-full bg-white/10;
+    @apply h-2 w-full overflow-hidden rounded-full bg-body/10;
   }
 
   .stat-fill {
@@ -139,7 +201,7 @@
 
   /* Signal visualization bars (rendered by controller.js) */
   .sig-bar {
-    @apply w-[3px] rounded-full bg-white/10;
+    @apply w-[3px] rounded-full bg-body/10;
   }
 
   .sig-bar.is-on {
@@ -153,17 +215,17 @@
 
   .status-dot.is-online {
     @apply bg-ok;
-    box-shadow: 0 0 10px rgba(0, 208, 132, 0.7);
+    box-shadow: 0 0 10px rgb(var(--color-ok) / 0.7);
     animation: status-pulse 2.4s ease-in-out infinite;
   }
 
   @keyframes status-pulse {
     0%,
     100% {
-      box-shadow: 0 0 10px rgba(0, 208, 132, 0.7);
+      box-shadow: 0 0 10px rgb(var(--color-ok) / 0.7);
     }
     50% {
-      box-shadow: 0 0 2px rgba(0, 208, 132, 0.35);
+      box-shadow: 0 0 2px rgb(var(--color-ok) / 0.35);
     }
   }
 
@@ -197,15 +259,23 @@
   }
 
   .nav-item.nav-active {
-    background-image: linear-gradient(135deg, #A88B4C 0%, #C9A96A 100%);
-    @apply font-semibold text-[#15140F];
-    box-shadow: 0 8px 24px -8px rgba(201, 169, 106, 0.5),
+    background-image: linear-gradient(
+      135deg,
+      rgb(var(--color-gold-deep)) 0%,
+      rgb(var(--color-gold)) 100%
+    );
+    @apply font-semibold text-white;
+    box-shadow: 0 8px 24px -8px rgb(var(--color-gold) / 0.5),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
   }
 
   .nav-item.nav-active:hover {
-    background-image: linear-gradient(135deg, #C9A96A 0%, #D9BD84 100%);
-    @apply text-[#15140F];
+    background-image: linear-gradient(
+      135deg,
+      rgb(var(--color-gold)) 0%,
+      rgb(var(--color-gold-hover)) 100%
+    );
+    @apply text-white;
   }
 
   .nav-soon {
@@ -217,12 +287,12 @@
   }
 
   .logo-tile {
-    @apply grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-gold-deep to-gold text-[#15140F] shadow-gold-glow;
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-gold-deep to-gold text-white shadow-gold-glow;
   }
 
-  /* Skeleton loaders (dark premium theme) */
+  /* Skeleton loaders (theme-aware) */
   .skeleton {
-    @apply animate-pulse rounded-lg bg-white/[0.06];
+    @apply animate-pulse rounded-lg bg-body/[0.06];
   }
 
   .skeleton-row {
@@ -309,29 +379,29 @@
   }
 }
 
-/* Top header: translucent bar with subtle red/purple ambient tint */
+/* Top header: translucent bar with subtle cherry ambient tint */
 .app-header {
   background: radial-gradient(
       700px 140px at 85% -40%,
-      rgba(201, 169, 106, 0.16),
+      rgb(var(--color-gold) / 0.16),
       transparent 70%
     ),
     radial-gradient(
       500px 130px at 60% -50%,
-      rgba(201, 169, 106, 0.05),
+      rgb(var(--color-gold) / 0.05),
       transparent 70%
     ),
-    rgba(12, 13, 16, 0.88);
+    var(--header-bg);
   backdrop-filter: blur(14px);
 }
 
 /* Account dropdown */
 .account-trigger {
-  @apply flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm text-body transition-colors hover:bg-white/5;
+  @apply flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm text-body transition-colors hover:bg-body/5;
 }
 
 .account-avatar {
-  @apply grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-gold-deep to-gold text-xs font-bold text-[#15140F];
+  @apply grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-gold-deep to-gold text-xs font-bold text-white;
 }
 
 .account-dropdown {
@@ -344,25 +414,25 @@
 }
 
 .account-item {
-  @apply flex min-h-[40px] w-full items-center rounded-lg px-3 text-left text-sm text-body transition-colors hover:bg-white/5;
+  @apply flex min-h-[40px] w-full items-center rounded-lg px-3 text-left text-sm text-body transition-colors hover:bg-body/5;
 }
 
 .icon-btn {
-  @apply relative grid h-10 w-10 place-items-center rounded-xl text-muted transition-colors hover:bg-white/5 hover:text-body;
+  @apply relative grid h-10 w-10 place-items-center rounded-xl text-muted transition-colors hover:bg-body/5 hover:text-body;
 }
 
 .nav-burger {
   @apply flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-xl border border-line bg-surface transition-colors hover:bg-raised;
 }
 
-/* Status card + preview ambient red glow (reference screenshot) */
+/* Status card + preview ambient cherry glow (reference screenshot) */
 .status-card {
-  box-shadow: 0 0 60px -24px rgba(201, 169, 106, 0.45),
+  box-shadow: 0 0 60px -24px rgb(var(--color-gold) / 0.45),
     0 18px 40px -24px rgba(0, 0, 0, 0.8);
 }
 
 .preview-card {
-  box-shadow: 0 24px 60px -28px rgba(201, 169, 106, 0.4),
+  box-shadow: 0 24px 60px -28px rgb(var(--color-gold) / 0.4),
     0 18px 40px -24px rgba(0, 0, 0, 0.85);
 }
 
@@ -398,9 +468,9 @@
   max-width: 22rem;
   padding: 0.75rem 1rem;
   border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(26, 28, 34, 0.97);
-  color: #f5f7fa;
+  border: 1px solid rgb(var(--color-body) / 0.1);
+  background: rgb(var(--color-surface) / 0.97);
+  color: rgb(var(--color-body) / 1);
   font-size: 0.875rem;
   line-height: 1.25rem;
   box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.65);
@@ -409,11 +479,11 @@
 }
 
 .toast.is-success {
-  border-color: rgba(0, 208, 132, 0.4);
+  border-color: rgb(var(--color-ok) / 0.4);
 }
 
 .toast.is-error {
-  border-color: rgba(239, 68, 68, 0.4);
+  border-color: rgb(var(--color-bad) / 0.4);
 }
 
 .toast-dot {
@@ -421,15 +491,15 @@
   height: 0.625rem;
   flex-shrink: 0;
   border-radius: 9999px;
-  background: #C9A96A;
+  background: rgb(var(--color-gold) / 1);
 }
 
 .toast.is-success .toast-dot {
-  background: #00d084;
+  background: rgb(var(--color-ok) / 1);
 }
 
 .toast.is-error .toast-dot {
-  background: #ef4444;
+  background: rgb(var(--color-bad) / 1);
 }
 
 .toast-message {
@@ -467,7 +537,7 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 9999px;
-  background: theme("colors.ok");
+  background: rgb(var(--color-ok) / 1);
 }
 
 .event-item::after {
@@ -477,7 +547,7 @@
   top: 1.15rem;
   bottom: 0;
   width: 1px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--color-body) / 0.12);
 }
 
 .event-item:last-child::after {
@@ -485,11 +555,11 @@
 }
 
 .event-item[data-tone="hot"]::before {
-  background: theme("colors.bad");
+  background: rgb(var(--color-bad) / 1);
 }
 
 .event-item[data-tone="info"]::before {
-  background: theme("colors.info");
+  background: rgb(var(--color-info) / 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

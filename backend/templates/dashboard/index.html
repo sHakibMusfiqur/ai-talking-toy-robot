@@ -13,7 +13,7 @@
         <span class="h-0.5 w-5 rounded bg-body" aria-hidden="true"></span>
         <span class="sr-only">Menu</span>
       </button>
-      <h1 class="text-base font-semibold tracking-tight">Dashboard</h1>
+      <h1 class="text-[1rem] font-semibold tracking-tight">Dashboard</h1>
       <div class="ml-auto flex items-center gap-3">
         <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold/15 text-xs font-bold text-gold" aria-hidden="true">{{ user_email|slice:":1"|upper }}</span>
         <span class="hidden max-w-[220px] truncate text-sm text-muted sm:block" title="{{ user_email }}">{{ user_email }}</span>
@@ -86,7 +86,7 @@
         </ul>
         {% else %}
         <div class="glass rounded-3xl px-6 py-14 text-center">
-          <p class="text-base font-semibold">No robots paired yet</p>
+          <p class="text-[1rem] font-semibold">No robots paired yet</p>
           <p class="mt-2 text-sm text-muted">Pair a robot to see it here and start controlling it.</p>
           <div class="mt-5 flex justify-center">
             <button type="button" data-connect-open class="btn btn-primary px-6">Connect Robot</button>
@@ -136,7 +136,7 @@
           <a href="{% url 'onboarding' %}" class="mt-1 inline-flex text-sm font-semibold text-gold hover:underline">Connect with Wi-Fi setup &rarr;</a>
         </div>
         <div id="connect-success" class="hidden pt-2 text-center">
-          <p class="text-base font-semibold text-ok">Robot paired</p>
+          <p class="text-[1rem] font-semibold text-ok">Robot paired</p>
           <p id="connect-success-name" class="mt-1 truncate text-sm text-muted"></p>
           <div class="mt-5 flex flex-col gap-3">
             <a id="connect-success-link" class="btn btn-primary w-full" href="/dashboard/">Open controller</a>

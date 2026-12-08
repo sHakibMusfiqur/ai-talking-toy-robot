@@ -6,31 +6,36 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        /* Champagne gold — the single restrained accent */
+        /* Cherry Cola accent — token names stay `gold` so no template
+           changes; values come from the theme variables declared in
+           frontend/styles/input.css (dark default, light via
+           prefers-color-scheme). The rgb(var(--x) / <alpha-value>)
+           pattern keeps every existing opacity modifier working. */
         gold: {
-          DEFAULT: "#C9A96A",
-          hover: "#D9BD84",
-          light: "#E8D5A9",
-          deep: "#A88B4C",
-          muted: "#8A7449",
+          DEFAULT: "rgb(var(--color-gold) / <alpha-value>)",
+          hover: "rgb(var(--color-gold-hover) / <alpha-value>)",
+          light: "rgb(var(--color-gold-light) / <alpha-value>)",
+          deep: "rgb(var(--color-gold-deep) / <alpha-value>)",
+          muted: "rgb(var(--color-gold-muted) / <alpha-value>)",
         },
-        /* Deep graphite / charcoal surfaces */
-        base: "#0C0D10",
-        shell: "#131419",
-        surface: "#1A1C22",
-        raised: "#23252D",
-        line: "#FFFFFF12",
-        "line-strong": "#FFFFFF28",
-        /* Warm ivory text + warm neutral grays */
-        body: "#F4F0E7",
-        muted: "#ABA79C",
-        faint: "#77746C",
-        /* Functional status (kept) */
-        ok: "#00D084",
-        warn: "#F59E0B",
-        bad: "#EF4444",
-        info: "#3B82F6",
-        /* Warm ivory for light-on-dark contrast surfaces */
+        /* Near-black page + charcoal/cherry glass surfaces */
+        base: "rgb(var(--color-base) / <alpha-value>)",
+        shell: "rgb(var(--color-shell) / <alpha-value>)",
+        surface: "rgb(var(--color-surface) / <alpha-value>)",
+        raised: "rgb(var(--color-raised) / <alpha-value>)",
+        /* Translucent borders carry their own alpha (theme values) */
+        line: "var(--color-line)",
+        "line-strong": "var(--color-line-strong)",
+        /* Text: white/soft gray (dark) or near-black/dark gray (light) */
+        body: "rgb(var(--color-body) / <alpha-value>)",
+        muted: "rgb(var(--color-muted) / <alpha-value>)",
+        faint: "rgb(var(--color-faint) / <alpha-value>)",
+        /* Functional status (theme-aware for light contrast) */
+        ok: "rgb(var(--color-ok) / <alpha-value>)",
+        warn: "rgb(var(--color-warn) / <alpha-value>)",
+        bad: "rgb(var(--color-bad) / <alpha-value>)",
+        info: "rgb(var(--color-info) / <alpha-value>)",
+        /* Warm ivory for light-on-dark contrast surfaces (unused in UI) */
         ivory: {
           DEFAULT: "#F7F3EA",
           deep: "#EDE7DA",
@@ -66,9 +71,9 @@ module.exports = {
       },
       boxShadow: {
         panel: "0 10px 40px -12px rgba(0, 0, 0, 0.65)",
-        "gold-glow": "0 0 26px -8px rgba(201, 169, 106, 0.4)",
+        "gold-glow": "0 0 26px -8px rgb(var(--color-gold) / 0.4)",
         "gold-ambient":
-          "0 24px 60px -28px rgba(201, 169, 106, 0.28), 0 18px 40px -24px rgba(0, 0, 0, 0.8)",
+          "0 24px 60px -28px rgb(var(--color-gold) / 0.28), 0 18px 40px -24px rgba(0, 0, 0, 0.8)",
       },
     },
   },
