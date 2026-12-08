@@ -14,6 +14,8 @@
   /* Borders: very subtle dark cherry */
   --color-line: rgba(212, 25, 60, 0.16);
   --color-line-strong: rgba(255, 107, 122, 0.3);
+  /* Sidebar panel + SOON badge edge: neutral charcoal hairline (glass) */
+  --sidebar-border: rgba(255, 255, 255, 0.1);
   /* Text: white + soft gray */
   --color-body: 244 240 235;
   --color-muted: 171 167 156;
@@ -45,6 +47,8 @@
     /* Borders: soft gray + pale pink */
     --color-line: rgba(31, 27, 29, 0.12);
     --color-line-strong: rgba(212, 25, 60, 0.3);
+    /* Sidebar panel + SOON badge edge: soft gray hairline */
+    --sidebar-border: rgba(31, 27, 29, 0.12);
     /* Text: near-black / dark gray */
     --color-body: 24 23 26;
     --color-muted: 87 84 82;
@@ -231,7 +235,8 @@
 
   /* Sidebar navigation */
   .sidebar-panel {
-    @apply flex h-screen w-60 shrink-0 flex-col gap-6 border-r border-line bg-shell px-4 py-6 lg:sticky lg:top-0;
+    @apply flex h-screen w-60 shrink-0 flex-col gap-6 border-r px-4 py-6 bg-surface/[0.88] backdrop-blur-md lg:sticky lg:top-0;
+    border-color: var(--sidebar-border);
   }
 
   @media (max-width: 1023px) {
@@ -251,7 +256,7 @@
   }
 
   .nav-item {
-    @apply flex min-h-[44px] items-center gap-3 rounded-xl border border-transparent px-3 text-sm font-medium text-muted transition-colors duration-150;
+    @apply flex min-h-[44px] items-center gap-3 rounded-xl border border-transparent px-3 text-sm font-medium text-body transition-colors duration-150;
   }
 
   .nav-item:hover {
@@ -260,34 +265,45 @@
 
   .nav-item.nav-active {
     background-image: linear-gradient(
-      135deg,
+      180deg,
       rgb(var(--color-gold-deep)) 0%,
-      rgb(var(--color-gold)) 100%
+      rgb(var(--color-gold-muted)) 100%
     );
     @apply font-semibold text-white;
-    box-shadow: 0 8px 24px -8px rgb(var(--color-gold) / 0.5),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+    /* Deep burgundy pill + restrained cherry left accent + subtle halo */
+    box-shadow: inset 4px 0 0 0 rgb(var(--color-gold)),
+      0 6px 16px -10px rgb(var(--color-gold) / 0.55);
   }
 
   .nav-item.nav-active:hover {
     background-image: linear-gradient(
-      135deg,
+      180deg,
       rgb(var(--color-gold)) 0%,
-      rgb(var(--color-gold-hover)) 100%
+      rgb(var(--color-gold-deep)) 100%
     );
     @apply text-white;
   }
 
   .nav-soon {
-    @apply flex min-h-[44px] cursor-not-allowed items-center gap-3 rounded-xl px-3 text-sm font-medium text-faint opacity-60;
+    @apply flex min-h-[44px] cursor-not-allowed items-center gap-3 rounded-xl px-3 text-sm font-medium text-faint;
   }
 
   .soon-badge {
-    @apply ml-auto rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-faint;
+    @apply ml-auto rounded-full border bg-raised px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-muted;
+    border-color: var(--sidebar-border);
   }
 
   .logo-tile {
-    @apply grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-gold-deep to-gold text-white shadow-gold-glow;
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-gold-deep to-gold-muted text-white;
+  }
+
+  /* Account footer: neutral divider + soft-white email (theme-aware) */
+  .sidebar-panel > div:last-child {
+    border-color: var(--sidebar-border);
+  }
+
+  .sidebar-panel > div:last-child p:last-child {
+    color: rgb(var(--color-body));
   }
 
   /* Skeleton loaders (theme-aware) */
