@@ -8,39 +8,41 @@
     <defs>
       <!-- Broad radial ambient illumination (lowest layer): wide
            lower-central wash spanning the whole wave region -->
-      <radialGradient id="sb-wave-glow" cx="60%" cy="72%" r="92%">
-        <stop offset="0%" stop-color="#D4193C" stop-opacity="0.26"/>
-        <stop offset="32%" stop-color="#8F001A" stop-opacity="0.2"/>
-        <stop offset="60%" stop-color="#540012" stop-opacity="0.1"/>
+      <radialGradient id="sb-wave-glow" cx="58%" cy="71%" r="96%">
+        <stop offset="0%" stop-color="#D4193C" stop-opacity="0.4"/>
+        <stop offset="35%" stop-color="#8F001A" stop-opacity="0.26"/>
+        <stop offset="60%" stop-color="#540012" stop-opacity="0.12"/>
         <stop offset="80%" stop-color="#540012" stop-opacity="0.02"/>
         <stop offset="100%" stop-color="#540012" stop-opacity="0"/>
       </radialGradient>
       <!-- Second broad layer: soft fill up the diagonal behind the main
            curve's middle stretch (top of the box stays dark) -->
-      <radialGradient id="sb-wave-glow-2" cx="58%" cy="55%" r="68%">
-        <stop offset="0%" stop-color="#8F001A" stop-opacity="0.15"/>
-        <stop offset="45%" stop-color="#540012" stop-opacity="0.07"/>
+      <radialGradient id="sb-wave-glow-2" cx="56%" cy="54%" r="72%">
+        <stop offset="0%" stop-color="#D4193C" stop-opacity="0.2"/>
+        <stop offset="45%" stop-color="#8F001A" stop-opacity="0.1"/>
+        <stop offset="75%" stop-color="#540012" stop-opacity="0.02"/>
         <stop offset="100%" stop-color="#540012" stop-opacity="0"/>
       </radialGradient>
       <!-- Dominant curve: endpoint fades + pink-white peak at 65-75% -->
       <linearGradient id="sb-wave-main" x1="0%" y1="100%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#D4193C" stop-opacity="0"/>
-        <stop offset="22%" stop-color="#D4193C" stop-opacity="0.55"/>
-        <stop offset="50%" stop-color="#D4193C" stop-opacity="1"/>
-        <stop offset="65%" stop-color="#FF6B7A" stop-opacity="1"/>
-        <stop offset="72%" stop-color="#FFE7EA" stop-opacity="0.95"/>
-        <stop offset="80%" stop-color="#FF6B7A" stop-opacity="0.6"/>
+        <stop offset="22%" stop-color="#D4193C" stop-opacity="0.6"/>
+        <stop offset="45%" stop-color="#D4193C" stop-opacity="1"/>
+        <stop offset="62%" stop-color="#FF6B7A" stop-opacity="1"/>
+        <stop offset="70%" stop-color="#FFE7EA" stop-opacity="1"/>
+        <stop offset="76%" stop-color="#FF6B7A" stop-opacity="0.8"/>
+        <stop offset="88%" stop-color="#FF6B7A" stop-opacity="0.35"/>
         <stop offset="100%" stop-color="#D4193C" stop-opacity="0"/>
       </linearGradient>
       <!-- Halo gradient: continuous pink-red light along the bright portion -->
       <linearGradient id="sb-wave-halo" x1="0%" y1="100%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#D4193C" stop-opacity="0"/>
-        <stop offset="25%" stop-color="#8F001A" stop-opacity="0.35"/>
-        <stop offset="45%" stop-color="#D4193C" stop-opacity="0.7"/>
-        <stop offset="62%" stop-color="#FF6B7A" stop-opacity="0.95"/>
+        <stop offset="25%" stop-color="#8F001A" stop-opacity="0.45"/>
+        <stop offset="45%" stop-color="#D4193C" stop-opacity="0.85"/>
+        <stop offset="62%" stop-color="#FF6B7A" stop-opacity="1"/>
         <stop offset="72%" stop-color="#FF6B7A" stop-opacity="1"/>
-        <stop offset="84%" stop-color="#D4193C" stop-opacity="0.6"/>
-        <stop offset="95%" stop-color="#D4193C" stop-opacity="0.15"/>
+        <stop offset="84%" stop-color="#D4193C" stop-opacity="0.75"/>
+        <stop offset="95%" stop-color="#D4193C" stop-opacity="0.25"/>
         <stop offset="100%" stop-color="#D4193C" stop-opacity="0"/>
       </linearGradient>
       <!-- Upper secondary: dimmer than the main curve -->
@@ -62,10 +64,10 @@
     <rect width="240" height="280" fill="url(#sb-wave-glow-2)"/>
     <!-- Layered halo: four widening strokes on the primary path at rising
          opacity (continuous soft neon glow without any SVG filter) -->
-    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-halo)" stroke-width="18" stroke-opacity="0.05"/>
-    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-halo)" stroke-width="11" stroke-opacity="0.08"/>
-    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-halo)" stroke-width="6" stroke-opacity="0.12"/>
-    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-halo)" stroke-width="3" stroke-opacity="0.17"/>
+    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-halo)" stroke-width="20" stroke-opacity="0.06"/>
+    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-halo)" stroke-width="12" stroke-opacity="0.1"/>
+    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-halo)" stroke-width="6.5" stroke-opacity="0.15"/>
+    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-halo)" stroke-width="3" stroke-opacity="0.22"/>
     <!-- Dominant curve (visual focus) -->
     <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-main)" stroke-width="1.5" stroke-linecap="round"/>
     <!-- Upper secondary: steeper rise, exits higher on the right -->
