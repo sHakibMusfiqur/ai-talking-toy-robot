@@ -144,7 +144,7 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 # configured here — production serving belongs to the deployment phase.
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-ASSET_VERSION = os.environ.get("ASSET_VERSION", "2026-12-09-2")
+ASSET_VERSION = os.environ.get("ASSET_VERSION", "2026-12-09-6")
 
 DEFAULT_AUTO_FIELD = "django_mongodb_backend.fields.ObjectIdAutoField"
 

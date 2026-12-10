@@ -237,6 +237,13 @@
   .sidebar-panel {
     @apply flex h-screen w-60 shrink-0 flex-col gap-6 border-r px-4 py-6 bg-surface/[0.88] backdrop-blur-md lg:sticky lg:top-0;
     border-color: var(--sidebar-border);
+    /* Very subtle burgundy radial tint near the bottom (accent, not surface) */
+    background-image: radial-gradient(
+      130% 45% at 50% 118%,
+      rgb(var(--color-gold-muted) / 0.18) 0%,
+      rgb(var(--color-gold-muted) / 0.06) 45%,
+      transparent 72%
+    );
   }
 
   @media (max-width: 1023px) {
@@ -265,21 +272,21 @@
 
   .nav-item.nav-active {
     background-image: linear-gradient(
-      180deg,
-      rgb(var(--color-gold-deep)) 0%,
-      rgb(var(--color-gold-muted)) 100%
+      90deg,
+      rgb(var(--color-gold)) 0%,
+      rgb(var(--color-gold-deep)) 100%
     );
     @apply font-semibold text-white;
-    /* Deep burgundy pill + restrained cherry left accent + subtle halo */
+    /* Cherry left accent strip + restrained halo (no oversized neon) */
     box-shadow: inset 4px 0 0 0 rgb(var(--color-gold)),
       0 6px 16px -10px rgb(var(--color-gold) / 0.55);
   }
 
   .nav-item.nav-active:hover {
     background-image: linear-gradient(
-      180deg,
-      rgb(var(--color-gold)) 0%,
-      rgb(var(--color-gold-deep)) 100%
+      90deg,
+      rgb(var(--color-gold-hover)) 0%,
+      rgb(var(--color-gold)) 100%
     );
     @apply text-white;
   }
@@ -293,17 +300,17 @@
     border-color: var(--sidebar-border);
   }
 
-  /* Sidebar brand header: inset deep-cherry card (reference match).
-     Gradient ends are approved-palette literals (#540012 -> #2B010B) so the
-     card stays deep burgundy in both themes, like the active nav pill. */
+  /* Sidebar brand header: premium deep-burgundy glass card.
+     Gradient ends are approved-palette literals (#540012 -> #2B010B),
+     translucent so the charcoal sidebar reads through the glass. */
   .sidebar-brand {
     padding: 0.75rem;
     border: 1px solid rgb(var(--color-gold) / 0.3);
-    border-radius: 0.75rem;
+    border-radius: 0.875rem;
     background-image: linear-gradient(
       135deg,
-      rgb(var(--color-gold-muted)) 0%,
-      rgb(43 1 11) 100%
+      rgb(var(--color-gold-muted) / 0.86) 0%,
+      rgb(43 1 11 / 0.94) 100%
     );
     box-shadow: 0 0 20px -6px rgb(var(--color-gold) / 0.4);
   }
@@ -311,14 +318,37 @@
   /* Vertical hairline between logo tile and brand text */
   .brand-divider {
     width: 1px;
-    align-self: stretch;
+    height: 2.5rem;
     background-color: rgb(255 255 255 / 0.22);
   }
 
   .logo-tile {
-    @apply grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-gold to-gold-deep text-white;
-    /* Subtle red halo around the tile (reference match) */
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-gold to-gold-deep text-white;
+    /* Subtle red halo around the tile */
     box-shadow: 0 0 14px -3px rgb(var(--color-gold) / 0.6);
+  }
+
+  /* Decorative ambient neon wave: absolute, lower empty area, behind
+     brand + nav + footer (all carry relative z-10). Purely visual. */
+  .sidebar-wave {
+    position: absolute;
+    left: 0;
+    bottom: 125px;
+    width: 100%;
+    height: 280px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-color-scheme: light) {
+    /* Keep the light sidebar background exactly as-is (no burgundy wash) */
+    .sidebar-panel {
+      background-image: none;
+    }
+
+    .sidebar-wave {
+      opacity: 0.45;
+    }
   }
 
   /* Account footer: neutral divider + soft-white email (theme-aware) */

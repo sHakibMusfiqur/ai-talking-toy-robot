@@ -1,12 +1,71 @@
 <aside id="sidebar" class="sidebar-panel" aria-label="Main navigation">
-  <div class="sidebar-brand flex items-center gap-3">
+  <!-- Decorative ambient neon wave (reference-confirmed composition):
+       one dominant curve + two subtle, visually distinct secondaries,
+       a layered low-opacity halo around the main curve's bright section
+       (65-75% of its path) and one broad radial ambient glow beneath all
+       curves. Paints behind brand/nav/footer; purely visual. -->
+  <svg class="sidebar-wave" viewBox="0 0 240 280" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Broad radial ambient illumination (lowest layer) -->
+      <radialGradient id="sb-wave-glow" cx="65%" cy="74%" r="70%">
+        <stop offset="0%" stop-color="#8F001A" stop-opacity="0.26"/>
+        <stop offset="45%" stop-color="#540012" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#540012" stop-opacity="0"/>
+      </radialGradient>
+      <!-- Dominant curve: endpoint fades + pink-white peak at 65-75% -->
+      <linearGradient id="sb-wave-main" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#D4193C" stop-opacity="0"/>
+        <stop offset="22%" stop-color="#D4193C" stop-opacity="0.45"/>
+        <stop offset="50%" stop-color="#D4193C" stop-opacity="0.9"/>
+        <stop offset="65%" stop-color="#FF6B7A" stop-opacity="1"/>
+        <stop offset="72%" stop-color="#FFE7EA" stop-opacity="0.95"/>
+        <stop offset="80%" stop-color="#FF6B7A" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#D4193C" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Halo gradient: light concentrated on the bright section only -->
+      <linearGradient id="sb-wave-halo" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#D4193C" stop-opacity="0"/>
+        <stop offset="40%" stop-color="#8F001A" stop-opacity="0.4"/>
+        <stop offset="65%" stop-color="#D4193C" stop-opacity="0.9"/>
+        <stop offset="72%" stop-color="#FF6B7A" stop-opacity="0.85"/>
+        <stop offset="88%" stop-color="#D4193C" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#D4193C" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Upper secondary: dimmer than the main curve -->
+      <linearGradient id="sb-wave-secondary-upper" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#D4193C" stop-opacity="0"/>
+        <stop offset="45%" stop-color="#D4193C" stop-opacity="0.3"/>
+        <stop offset="75%" stop-color="#D4193C" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#D4193C" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Lower secondary: darkest, slowest fade of the three -->
+      <linearGradient id="sb-wave-secondary-lower" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#8F001A" stop-opacity="0"/>
+        <stop offset="55%" stop-color="#8F001A" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#8F001A" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect width="240" height="280" fill="url(#sb-wave-glow)"/>
+    <!-- Layered halo: three widening strokes on the primary path at rising
+         opacity (soft neon glow without any SVG filter) -->
+    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-halo)" stroke-width="11" stroke-opacity="0.05"/>
+    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-halo)" stroke-width="7" stroke-opacity="0.07"/>
+    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-halo)" stroke-width="4" stroke-opacity="0.11"/>
+    <!-- Dominant curve (visual focus) -->
+    <path d="M-4 218 C 56 214 96 196 134 158 C 172 120 210 96 244 84" fill="none" stroke="url(#sb-wave-main)" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Upper secondary: steeper rise, exits higher on the right -->
+    <path d="M18 208 C 68 192 108 152 148 112 C 188 72 218 52 244 40" fill="none" stroke="url(#sb-wave-secondary-upper)" stroke-width="0.9" stroke-linecap="round"/>
+    <!-- Lower secondary: flatter arc, always below the main curve -->
+    <path d="M-4 236 C 58 232 118 216 168 194 C 202 179 226 166 244 158" fill="none" stroke="url(#sb-wave-secondary-lower)" stroke-width="0.75" stroke-linecap="round"/>
+  </svg>
+  <div class="sidebar-brand relative z-10 flex items-center gap-3">
     <span class="logo-tile" aria-hidden="true">
       <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 4v2.6M12 17.4V20"/></svg>
     </span>
     <span class="brand-divider" aria-hidden="true"></span>
-    <span class="text-lg font-bold tracking-wide text-white">Robo<span class="text-gold">Panel</span></span>
+    <span class="text-lg font-bold tracking-wide whitespace-nowrap text-white">Robo<span class="text-gold">Panel</span></span>
   </div>
-  <nav class="flex flex-1 flex-col gap-1.5" aria-label="Panel sections">
+  <nav class="relative z-10 flex flex-1 flex-col gap-1.5" aria-label="Panel sections">
     <a href="{% url 'dashboard' %}"
        class="nav-item{% if active_nav == 'overview' %} nav-active{% endif %}"
        {% if active_nav == 'overview' %}aria-current="page"{% endif %}>
@@ -43,7 +102,7 @@
       Settings
     </span>
   </nav>
-  <div class="border-t border-line pt-4">
+  <div class="relative z-10 border-t border-line pt-4">
     <p class="px-2 text-[11px] uppercase tracking-[0.15em] text-faint">Account</p>
     <p class="mt-1 break-all px-2 text-sm text-muted" title="{{ user_email }}">{{ user_email }}</p>
   </div>
