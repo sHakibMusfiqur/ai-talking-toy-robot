@@ -104,16 +104,17 @@
     @apply border border-line-strong bg-transparent text-body hover:bg-raised;
   }
 
-  /* Command buttons â€” tall tiles, icon above uppercase label */
+  /* Command buttons — tall tiles, icon above sentence-case label */
   .btn-command {
-    @apply relative flex min-h-[86px] flex-col items-center justify-center gap-2.5 rounded-xl border border-line bg-raised px-4 py-4 text-center text-[13px] font-bold uppercase tracking-[0.08em] text-body transition-all duration-150;
+    @apply relative flex min-h-[73px] flex-col items-center justify-center gap-3 rounded-xl border px-4 py-2 text-center text-[13px] font-semibold leading-5 text-body transition-all duration-150;
+    border-color: rgba(255, 255, 255, 0.07);
+    background-image: linear-gradient(180deg, #232427 0%, #1c1d21 100%);
   }
 
   .btn-command:hover {
-    border-color: rgb(var(--color-gold) / 0.6);
-    background-color: rgb(var(--color-gold) / 0.1);
-    box-shadow: 0 0 22px -8px rgb(var(--color-gold) / 0.55);
-    color: rgb(var(--color-body) / 1);
+    border-color: rgba(255, 255, 255, 0.22);
+    background-image: linear-gradient(180deg, #2a2b31 0%, #212227 100%);
+    color: #fff;
   }
 
   .btn-command:active {
@@ -122,23 +123,16 @@
 
   .btn-command-accent {
     border-color: transparent;
-    background-image: linear-gradient(
-      135deg,
-      rgb(var(--color-gold)) 0%,
-      rgb(var(--color-gold-hover)) 100%
-    );
+    background-image: linear-gradient(135deg, #c41e3a 0%, #9a0f2e 100%);
     color: #fff;
-    box-shadow: 0 0 28px -6px rgb(var(--color-gold) / 0.6);
+    box-shadow: none;
   }
 
   .btn-command-accent:hover {
     border-color: transparent;
-    background-image: linear-gradient(
-      135deg,
-      rgb(var(--color-gold)) 0%,
-      rgb(var(--color-gold-hover)) 100%
-    );
-    box-shadow: 0 0 34px -6px rgb(var(--color-gold) / 0.75);
+    background-image: linear-gradient(135deg, #c41e3a 0%, #9a0f2e 100%);
+    filter: brightness(1.1);
+    box-shadow: none;
   }
 
   .btn-command.is-busy {
@@ -151,27 +145,30 @@
 
   /* Status pill in the controller identity card */
   .status-pill {
-    @apply inline-flex items-center gap-2 rounded-full border border-line bg-raised px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-muted transition-colors duration-200;
+    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.1em] transition-colors duration-200;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #232428;
+    color: #a4a6ab;
   }
 
   .status-pill.is-online {
-    border-color: transparent;
-    background-color: rgb(var(--color-ok) / 1);
-    color: #fff;
+    border-color: rgba(30, 204, 160, 0.35);
+    background-color: rgba(30, 204, 160, 0.12);
+    color: #1ecca0;
   }
 
   .status-pill.is-online .status-dot {
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: #1ecca0;
     box-shadow: none;
     animation: none;
   }
 
   .wifi-tile {
-    @apply bg-body/5 text-faint transition-colors duration-200;
+    @apply bg-white/[0.06] text-white transition-colors duration-200;
   }
 
   .wifi-tile.is-online {
-    @apply bg-ok/10 text-ok;
+    @apply bg-white/[0.09] text-white;
   }
 
   /* Telemetry metric cards */
@@ -188,11 +185,12 @@
   }
 
   .metric-ico-neutral {
-    @apply bg-body/5 text-body;
+    background-color: #24242a;
+    color: #f2f2f2;
   }
 
   .stat-track {
-    @apply h-2 w-full overflow-hidden rounded-full bg-body/10;
+    @apply h-2.5 w-full overflow-hidden rounded-full bg-body/10;
   }
 
   .stat-fill {
@@ -445,7 +443,7 @@
   }
 
   .config-row {
-    @apply py-2.5;
+    @apply px-6 py-2.5;
   }
 }
 
@@ -495,15 +493,13 @@
   @apply flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-xl border border-line bg-surface transition-colors hover:bg-raised;
 }
 
-/* Status card + preview ambient cherry glow (reference screenshot) */
+/* Status card + preview: neutral elevation only (reference has no red glow) */
 .status-card {
-  box-shadow: 0 0 60px -24px rgb(var(--color-gold) / 0.45),
-    0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
 }
 
 .preview-card {
-  box-shadow: 0 24px 60px -28px rgb(var(--color-gold) / 0.4),
-    0 18px 40px -24px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
 }
 
 @keyframes menu-in {
@@ -630,6 +626,101 @@
 
 .event-item[data-tone="info"]::before {
   background: rgb(var(--color-info) / 1);
+}
+
+/* --- Controller page surfaces (kept outside @layer so purge never drops them) --- */
+/* Graphite canvas with restrained ambient light (reference palette) */
+.controller-page {
+  background-color: #0e0f11;
+  background-image: radial-gradient(
+      900px 320px at 12% -6%,
+      rgba(196, 30, 58, 0.07),
+      transparent 70%
+    ),
+    radial-gradient(
+      700px 260px at 96% 0%,
+      rgba(196, 30, 58, 0.05),
+      transparent 72%
+    );
+}
+
+/* Solid layered card: #16171B surface + low-opacity neutral border */
+.panel-card {
+  background-color: #16171b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Face color preset chips: neutral by default, cherry outline + checkmark
+   when active (markPreset() in robotFace.js toggles .is-active) */
+.face-preset {
+  background-color: #232428;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cfd0d4;
+}
+
+.face-preset:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.face-preset.is-active {
+  border-color: #d4193c;
+  background-color: rgba(212, 25, 60, 0.14);
+  color: #fff;
+  box-shadow: 0 0 14px -6px rgba(212, 25, 60, 0.9);
+}
+
+.face-preset.is-active::before {
+  content: "\2713\00a0";
+}
+
+/* The WebGL canvas must not contribute to layout height: it is sized from
+   the container by ResizeObserver, and letting it flow in the flex column
+   created a feedback loop that inflated the preview card a few pixels. */
+#robot-face > canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Warm ambient light + platform ring behind the robot (reference artwork).
+   The WebGL canvas is alpha-transparent, so these background layers show
+   through it; they are pure presentation (no scene/mesh changes).
+   Layer order (top first): platform ring, floor pool, body halo,
+   head halo, broad ambient. */
+#robot-face {
+  background-image:
+    radial-gradient(
+      ellipse 37% 6.5% at 50% 90%,
+      rgba(255, 186, 90, 0) 84%,
+      rgba(255, 172, 64, 0.95) 93%,
+      rgba(255, 186, 90, 0) 99%
+    ),
+    radial-gradient(
+      ellipse 48% 10% at 50% 93%,
+      rgba(255, 145, 45, 0.32) 0%,
+      rgba(255, 145, 45, 0.1) 55%,
+      rgba(255, 145, 45, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 44% 24% at 50% 70%,
+      rgba(255, 150, 30, 0.44) 0%,
+      rgba(255, 150, 30, 0.4) 50%,
+      rgba(255, 150, 30, 0.34) 75%,
+      rgba(255, 150, 30, 0.1) 90%,
+      rgba(255, 150, 30, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 29% 30% at 50% 30%,
+      rgba(255, 155, 35, 0.42) 0%,
+      rgba(255, 155, 35, 0.4) 45%,
+      rgba(255, 155, 35, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 55% 52% at 50% 54%,
+      rgba(245, 166, 35, 0.1) 0%,
+      rgba(245, 166, 35, 0.04) 55%,
+      rgba(245, 166, 35, 0) 80%
+    );
 }
 
 @media (prefers-reduced-motion: reduce) {

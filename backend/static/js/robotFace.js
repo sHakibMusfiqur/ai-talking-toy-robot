@@ -325,6 +325,7 @@ function initFace() {
 
   function setPaletteKey(key, hex, sourceInput) {
     palette[key] = hex;
+    markPreset(null);
     var colorInput = document.getElementById("face-color-" + key);
     var hexInput = document.getElementById("face-hex-" + key);
     if (colorInput && sourceInput !== colorInput) colorInput.value = hex;
@@ -348,6 +349,20 @@ function initFace() {
     if (normalizeHex(hexInput.value)) return;
     hexInput.value = palette[key].toUpperCase();
     hexInput.removeAttribute("aria-invalid");
+  }
+
+  /* Visual active state for the preset chips: cherry outline + CSS checkmark
+     via .is-active. Manual color edits clear the selection; applying a preset
+     (or Reset, which restores the default amber palette) selects it again. */
+  function markPreset(key) {
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-face-preset]"),
+      function (button) {
+        var active = button.getAttribute("data-face-preset") === key;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    );
   }
 
   function wirePalette() {
@@ -383,7 +398,9 @@ function initFace() {
       panel.querySelectorAll("[data-face-preset]"),
       function (button) {
         button.addEventListener("click", function () {
-          applyPaletteValues(PALETTE_PRESETS[button.getAttribute("data-face-preset")]);
+          var preset = button.getAttribute("data-face-preset");
+          applyPaletteValues(PALETTE_PRESETS[preset]);
+          markPreset(preset);
         });
       }
     );
@@ -391,9 +408,11 @@ function initFace() {
     if (reset) {
       reset.addEventListener("click", function () {
         applyPaletteValues(PALETTE_DEFAULT);
+        markPreset("amber");
       });
     }
     syncPaletteInputs();
+    markPreset("amber");
   }
   wirePalette();
 
@@ -661,10 +680,14 @@ function initFace() {
          square-ish previews, width-fit for narrow portrait canvases, and a
          floor so wide layouts never crop the antenna vertically. */
       camera.position.z = Math.max(
-        7.9 + Math.max(0, 1 - aspect) * 3.4,
+        6.8 + Math.max(0, 1 - aspect) * 3.4,
         2.45 / (0.325 * Math.max(0.4, aspect)),
         5.9
       );
+      /* Seat the head slightly below center so the platform ring reads as a
+         floor under the robot (reference framing). */
+      camera.position.y = 0.23;
+      camera.lookAt(0, 0.23, 0);
       camera.updateProjectionMatrix();
       if (reduced) renderer.render(scene, camera);
     }
