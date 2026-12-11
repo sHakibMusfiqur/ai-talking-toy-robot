@@ -29,9 +29,37 @@ def _load_pytest_mqtt_env():
 
 _load_pytest_mqtt_env()
 
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "insecure-development-only-set-dj-secret-key")
+# Development-only fallback for local `manage.py` runs and the test suite.
+# Never valid in a deployment - startup guard below fails closed first.
+_INSECURE_DEV_SECRET_KEY = "insecure-development-only-set-dj-secret-key"
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "false").lower() in ("1", "true", "yes")
+
+# Production secret safety: refuse to boot on the development fallback.
+# Deployment mode is a configuration distinction, not a guess: every run of
+# the backend image is a deployment (backend/Dockerfile sets
+# DJANGO_DEPLOYED=1, so compose and plain `docker run` are flagged even if a
+# compose line is accidentally dropped), non-container deployments set
+# DJANGO_DEPLOYED explicitly (.env.example), and the documented deployment
+# convention (infra/docker-compose.yml + .env.example) always configures
+# DJANGO_DEBUG. A deployment-shaped process without a real secret key -
+# including one where DJANGO_DEBUG was accidentally omitted - fails closed.
+# Local development (DJANGO_DEBUG unset, e.g. manage.py check/migrate/runserver,
+# or DJANGO_DEBUG=true for local panel viewing) and tests are preserved.
+_secret_key = os.environ.get("DJANGO_SECRET_KEY", "")
+if _secret_key == _INSECURE_DEV_SECRET_KEY:
+    # The literal development value never counts as a configured key.
+    _secret_key = ""
+_deployed = os.environ.get("DJANGO_DEPLOYED", "").lower() in ("1", "true", "yes")
+_debug_disabled = "DJANGO_DEBUG" in os.environ and not DEBUG
+if not _secret_key and "pytest" not in sys.modules and (_deployed or _debug_disabled):
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY is not set while the process is in deployment mode "
+        "(DJANGO_DEPLOYED) or DJANGO_DEBUG is disabled. Refusing to start with "
+        "the insecure development fallback. Set DJANGO_SECRET_KEY "
+        "(see .env.example) before running in production."
+    )
+SECRET_KEY = _secret_key or _INSECURE_DEV_SECRET_KEY
 
 ALLOWED_HOSTS = [
     host.strip()

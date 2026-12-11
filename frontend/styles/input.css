@@ -64,6 +64,44 @@
   }
 }
 
+
+@media (prefers-color-scheme: light) {
+  html:has(.controller-page) {
+    color-scheme: dark;
+    --color-base: 11 10 12;
+    --color-shell: 43 1 11;
+    --color-surface: 23 17 20;
+    --color-raised: 34 26 30;
+    --color-line: rgba(212, 25, 60, 0.16);
+    --color-line-strong: rgba(255, 107, 122, 0.3);
+    --sidebar-border: rgba(255, 255, 255, 0.1);
+    --color-body: 244 240 235;
+    --color-muted: 171 167 156;
+    --color-faint: 119 116 108;
+    --color-ok: 0 208 132;
+    --color-warn: 245 158 11;
+    --color-bad: 239 68 68;
+    --color-info: 59 130 246;
+    --selection-bg: rgba(212, 25, 60, 0.35);
+    --header-bg: rgba(11, 10, 12, 0.88);
+  }
+
+  /* Keep the approved sidebar artwork (burgundy wash + full-strength wave)
+     on the Controller route instead of the light-only overrides below. */
+  html:has(.controller-page) .sidebar-panel {
+    background-image: radial-gradient(
+      130% 45% at 50% 118%,
+      rgb(var(--color-gold-muted) / 0.18) 0%,
+      rgb(var(--color-gold-muted) / 0.06) 45%,
+      transparent 72%
+    );
+  }
+
+  html:has(.controller-page) .sidebar-wave {
+    opacity: 1;
+  }
+}
+
 @layer base {
   body {
     @apply bg-base text-body antialiased;
